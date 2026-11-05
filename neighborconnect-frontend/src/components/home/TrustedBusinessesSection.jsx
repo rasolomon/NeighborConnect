@@ -1,45 +1,29 @@
 import { useEffect, useState } from "react";
 import BusinessModal from "../../components/BusinessModal";
-
+import useBusinessModal from "../../hooks/useBusinessModal";
 
 export default function TrustedBusinessesSection() {
     const [businesses, setBusinesses] = useState([]);
-    const [selectedBusiness, setSelectedBusiness] = useState(null);
-    const [showModal, setShowModal] = useState(false);
 
-    // UseEffect 1:  when the component loads, fetch the businesses from your backend.
+
+    // Call useBusinessModal.js HOOK:
+    const {
+        selectedBusiness,
+        showModal,
+        handleShowBusiness,
+        handleCloseBusiness
+    } = useBusinessModal();
+
+
     useEffect(() => {
         loadBusinesses();
     }, []);
-
-    // UseEffect 2:  when the modal is open, listen for the keyboard and respond to Escape.
-    useEffect(() => {
-        if (!showModal) return;
-
-        const handleKeyDown = (event) => {
-            if (event.key === "Escape") {
-                setShowModal(false);
-            }
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            window.removeEventListener("keydown", handleKeyDown);
-        };
-    }, [showModal]);
 
     // Refresh Businesses
     const loadBusinesses = () => {
         fetch("http://localhost:8080/businesses")
             .then(response => response.json())
             .then(data => setBusinesses(data));
-    };
-
-    // Show Business Modal (This will be Business.jsx)
-    const handleShowBusiness = (business) => {
-        setSelectedBusiness(business);
-        setShowModal(true);
     };
 
     return (
@@ -69,7 +53,7 @@ export default function TrustedBusinessesSection() {
             {showModal && selectedBusiness && (
                 <BusinessModal
                     business={selectedBusiness}
-                    onClose={() => setShowModal(false)}
+                    onClose={handleCloseBusiness}
                 />
             )}
 

@@ -9,11 +9,10 @@ export default function CategorySection() {
 
     const rootDirectory = '../../assets/images/';
 
-    // UseEffect 1:  when the component loads, fetch the businesses from your backend.
+    // UseEffect:  when the component loads, fetch the businesses from your backend.
     useEffect(() => {
         loadCategories();
     }, []);
-
 
     // Refresh Categories
     const loadCategories = () => {
