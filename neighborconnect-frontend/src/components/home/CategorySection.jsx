@@ -32,13 +32,20 @@ export default function CategorySection() {
 
             <div className="row g-4">
                 {categories.map((category) => (
-                    <div className="col-md-4" key={category.name}>
+                    <div className="col-md-4 d-flex" key={category.name}>
                         <div className="card h-100">
-                            <div className="card-body">
-                                <h5 className="card-title"><img src={`/images/${category.icon}.png`} className="category-icon" alt={category.name} />{category.name}</h5>
-                                <p className="card-text">
-                                    {category.message}
-                                </p>
+                            <div className="category-content">
+                                <img
+                                    src={`/images/${category.icon}.png`}
+                                    className="category-icon"
+                                    alt={category.name}
+                                />
+
+                                <div className="category-text">
+                                    <h5 className="card-title">{category.name}</h5>
+                                    <p className="card-text">{category.message}</p>
+                                </div>
+
                                 <button
                                     className="btn btn-primary"
                                     onClick={() => handleShowBusinessesInCategory(category)}

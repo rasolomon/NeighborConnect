@@ -11,6 +11,7 @@ import './styles/variables.css';
 import './styles/globals.css';
 import './styles/layout.css';
 import './styles/theme.css';
+import './styles/modals.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>

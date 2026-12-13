@@ -1,6 +1,15 @@
 ### Get Categories
 GET http://localhost:8080/categories
 
+### Get One Category
+GET http://localhost:8080/categories/20
+
+
+### Get Businesses for One Category
+GET http://localhost:8080/categories/20/businesses
+
+
+
 ### Create Category without Services
 POST http://localhost:8080/categories
 Content-Type: application/json

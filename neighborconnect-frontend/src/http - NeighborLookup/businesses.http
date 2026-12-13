@@ -2,7 +2,7 @@
 GET http://localhost:8080/businesses
 
 ### Get one business
-GET http://localhost:8080/businesses/27
+GET http://localhost:8080/businesses/33
 
 ### Create business
 POST http://localhost:8080/businesses

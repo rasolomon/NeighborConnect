@@ -5,12 +5,12 @@ import TrustedBusinessesSection from '../components/home/TrustedBusinessesSectio
 import CommunityStandardsSection from '../components/home/CommunityStandardsSection';
 import RecentlyAddedSection from '../components/home/RecentlyAddedSection';
 
-export default function HomePage() {
+export default function HomePage({ onShowBusiness }) {
     return (
         <>
             <SearchSection />
             <CategorySection />
-            <TrustedBusinessesSection />
+            <TrustedBusinessesSection onShowBusiness={onShowBusiness} />
             <RecentlyAddedSection />
             <CommunityStandardsSection />
         </>

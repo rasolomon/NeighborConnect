@@ -1,3 +1,4 @@
+
 import { Routes, Route } from 'react-router-dom';
 import Users from "../Users";
 import Businesses from "../Businesses";
@@ -6,15 +7,21 @@ import Offers from "../Offers";
 import HomePage from '../../pages/HomePage';
 import BusinessList from '../BusinessList';
 
-export default function Content() {
+export default function Content({ onShowBusiness }) {
     return (
         <main className="content">
             <Routes>
                 {/* Home Page */}
-                <Route path="/" element={<HomePage />} />
+                <Route
+                    path="/"
+                    element={<HomePage onShowBusiness={onShowBusiness} />}
+                />
 
                 {/* Category page */}
-                <Route path="/categories/:categoryId" element={<BusinessList />}></Route>
+                <Route
+                    path="/categories/:categoryId"
+                    element={<BusinessList onShowBusiness={onShowBusiness} />}
+                />
 
                 {/* Admin pages */}
                 <Route path="/users" element={<Users />} />
